@@ -1,4 +1,9 @@
-With the login providers settings you can specify one or multiple ways users can authenticate themselves.
+# Login Providers
+
+Nelly uses the concept of login providers for all kind of authentication. With the login providers settings you can specify one or multiple ways users can authenticate themselves.
+
+## Sign-in endpoint
+
 The name of the login provider specifies the Sign-in endpoint your application needs to call to login the user. The Sign-in endpoint is always `/auth/{name of the login provider}/login`
 
 For example with the following configuration your application need redirect the user `to https://example.com/auth/youriam/login`
@@ -16,11 +21,34 @@ loginProviders:
       scopes: [ "openid", "email" ]
 ```
 
+
+## Configuration
+
+### Type
+
+The `type` setting specifies which login provider implementation will be used. The `with` settings then sets the specific configuration for this login provider.
+
 Currently the following two type providers are supported:
 - `oidc`can be used for any public or private identity provider that implements oidc
 - `github` implements GitHub Oauth2 based authentication
 
+### OpenId-Connect
 
+Nelly implements OpenId-Connect based authentication with the auth-code flow.
+
+- `authEndpoint`: Specifies where URI of the authorisation endpoint. The user will be redirected to this url
+- `tokenEndpoint`: Specifies the token endpoint from where Nelly can load the access and id token after the user was redirected back
+- `clientId`: Specifies the OAuth2 client id that is used by nelly
+- `clientSecret`: Specifies the Oauth2 client secret that is sent by Nelly when the token endpoint is called. Danger: This is usually a sensitive values. It is therefore recommended to inject it via a PATH variable during runtime with the env: `prefix`.
+- `scopes`: Specifies the list of scopes that Nelly requests from the identity provider. Technically only `openid` is required, but you can also add additional scopes like `email` or idp specific scopes.
+
+
+See also:
+* [https://developer.okta.com/blog/2018/04/10/oauth-authorization-code-grant-type](https://developer.okta.com/blog/2018/04/10/oauth-authorization-code-grant-type)
+
+### GitHub 
+
+Because GitHub authentication is also based on Oauth2 (Like OpenID-Connect is based on Oauth2) the configuration is very similar with the only difference that you need to request at least `user` and `email` as scopes. If you want to use the GitHub API on behalt of the user with your application you can specify additional scopes. You can find more information about GitHub specific scopes at [https://developer.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/](https://developer.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/)
 
 ## Sample configuration for different identity providers
 
@@ -36,6 +64,7 @@ Currently the following two type providers are supported:
           scopes: [ "openid", "email" ]
 ```
 ### Auth0
+
 ```yaml
   auth0:
     type: oidc
@@ -47,7 +76,11 @@ Currently the following two type providers are supported:
         scopes: [ "openid", "email" ]
 ```
 ### GitHub
+
 Github does not implement OIDC. This is why we need to use the special github driver.
+
+See also: https://developer.github.com/apps/building-oauth-apps/creating-an-oauth-app/
+
 ```yaml
 github:
     type: github
