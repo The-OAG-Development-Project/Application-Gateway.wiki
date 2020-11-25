@@ -1,5 +1,3 @@
-# Login Providers
-
 Nelly uses the concept of login providers for all kind of authentication. With the login providers settings you can specify one or multiple ways users can authenticate themselves.
 
 ## Sign-in endpoint
