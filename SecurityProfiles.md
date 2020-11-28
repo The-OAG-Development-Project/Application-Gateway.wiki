@@ -21,7 +21,6 @@ A security profile consists of the following configuration values:
       Server: <<remove>> # Use <<remove>> to remove a header from the backend response
       X-Content-Type-Options: nosniff # Nelly adds the X-Content-Type-Options with the nosniff value to each response. Existing header will be overwritten.
       ... # You can add as many different headers as you want
-
 ```
 
 ### CSRF Protections
@@ -33,8 +32,6 @@ Nelly implements the following strategies for csrf protection.
 With this mode Nelly uses a same-site strict cookie to protect your users from csrf attacks. During login nelly checks if the users browser implement the same-site stric cookie behaviour. If the browser does not implement the csrf strict cookie nelly will show an error page to the user.
 
 Most browsers except of ie do implement the same-site strict cookie. See https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie/SameSite
-
-
 ***
 
 
