@@ -40,8 +40,9 @@ Most browsers except of ie do implement the same-site strict cookie. See https:/
 
 #### `doubleSubmitCookie`
 
-With this mode Nelly requires the `csrf` cookie in the `X-CSRF-PROTECTION` header. This method of csrf protection is the strongest because Nelly cryptographically binds the csrf cookie to the session cookie, but the downside of this method is that your application needs to implement the following logic for every XHR request:
+With this mode Nelly requires the `csrf` cookie in the `X-CSRF-PROTECTION` header. This method of csrf protection in only applicable for XHR requests and recommened when you have a singe page application.
 
+This method of csrf protection is the strongest because Nelly cryptographically binds the csrf cookie to the session cookie, but the downside of this method is that your application needs to implement the following logic for every XHR request:
 ```js
 <script type="text/javascript">
     function getCookie(name) {
@@ -70,7 +71,6 @@ With this mode Nelly requires the `csrf` cookie in the `X-CSRF-PROTECTION` heade
     };
  </script>
 ```
-
 ***
 
 
