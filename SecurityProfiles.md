@@ -20,6 +20,6 @@ A security profile consists of the following configuration values:
    responseHeaders: #Here you can add a set of response header
       Server: <<remove>> # Use <<remove>> to remove a header from the backend response
       X-Content-Type-Options: nosniff # Nelly adds the X-Content-Type-Options with the nosniff value to each response. Existing header will be overwritten.
-      ...
+      ... # You can add as many different headers as you want
 
 ```
