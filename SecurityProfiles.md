@@ -72,4 +72,4 @@ This method of csrf protection is the strongest because Nelly cryptographically 
 
 
 #### `dangerous-none`
-Nelly does not protect you against any csrf attack. Use this if your route does not need any csrf protection (for example only static content) or if you implemented csrf protection with in your backend
+Nelly does not protect you against any csrf attack. Use this if your route does not need any csrf protection (for example only static content) or if you implemented csrf protection in your backend
