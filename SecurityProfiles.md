@@ -35,6 +35,9 @@ With this mode Nelly uses a same-site strict cookie to protect your users from c
 Most browsers except of ie do implement the same-site strict cookie. See https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie/SameSite
 
 
+***
+
+
 #### `doubleSubmitCookie`
 
 With this mode Nelly requires the `csrf` cookie in the `X-CSRF-PROTECTION` header. This method of csrf protection is the strongest because Nelly cryptographically binds the csrf cookie to the session cookie, but the downside of this method is that your application needs to implement the following logic for every XHR request:
@@ -67,6 +70,9 @@ With this mode Nelly requires the `csrf` cookie in the `X-CSRF-PROTECTION` heade
     };
  </script>
 ```
+
+***
+
 
 #### `dangerous-none`
 Nelly does not protect you against any csrf attack. Use this if your route does not need any csrf protection (for example only static content) or if you implemented csrf protection with in your backend
