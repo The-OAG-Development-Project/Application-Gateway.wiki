@@ -23,3 +23,50 @@ A security profile consists of the following configuration values:
       ... # You can add as many different headers as you want
 
 ```
+
+### CSRF Protections
+
+Nelly implements the following strategies for csrf protection.
+
+#### `samesite-strict-cookie`
+
+With this mode Nelly uses a same-site strict cookie to protect your users from csrf attacks. During login nelly checks if the users browser implement the same-site stric cookie behaviour. If the browser does not implement the csrf strict cookie nelly will show an error page to the user.
+
+Most browsers except of ie do implement the same-site strict cookie. See https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie/SameSite
+
+
+#### `doubleSubmitCookie`
+
+With this mode Nelly requires the `csrf` cookie in the `X-CSRF-PROTECTION` header. This method of csrf protection is the strongest because Nelly cryptographically binds the csrf cookie to the session cookie, but the downside of this method is that your application needs to implement the following logic for every XHR request:
+
+```js
+<script type="text/javascript">
+    function getCookie(name) {
+       var nameEQ = name + "=";
+       var ca = document.cookie.split(';');
+        for(var i=0;i < ca.length;i++) {
+            var c = ca[i];
+            while (c.charAt(0)==' ') c = c.substring(1,c.length);
+            if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length,c.length);
+        }
+        return null;
+    }
+    var csrf_token = getCookie('csrf');
+    function csrfSafeMethod(method) {
+        // these HTTP methods do not require CSRF protection
+        return (/^(GET|HEAD|OPTIONS)$/.test(method));
+    }
+    var o = XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open = function(){
+        var res = o.apply(this, arguments);
+        var err = new Error();
+        if (!csrfSafeMethod(arguments[0])) {
+            this.setRequestHeader('X-CSRF-PROTECTION', csrf_token);
+        }
+        return res;
+    };
+ </script>
+```
+
+#### `dangerous-none`
+Nelly does not protect you against any csrf attack. Use this if your route does not need any csrf protection (for example only static content) or if you implemented csrf protection with in your backend
