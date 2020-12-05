@@ -37,7 +37,7 @@ Most browsers except of ie do implement the same-site strict cookie. See https:/
 
 #### `doubleSubmitCookie`
 
-With this mode Nelly requires the `csrf` cookie in the `X-CSRF-PROTECTION` header. This method of csrf protection in only applicable for XHR requests and recommened when you have a singe page application.
+With this mode Nelly requires the `csrf` cookie in the `X-CSRF-TOKEN` header. This method of csrf protection in only applicable for XHR requests and recommened when you have a singe page application. If you use form posts you can also add the token as a hidden field with name `CSRFToken` to the form.
 
 This method of csrf protection is the strongest because Nelly cryptographically binds the csrf cookie to the session cookie, but the downside of this method is that your application needs to implement the following logic for every XHR request:
 ```js
@@ -71,5 +71,5 @@ This method of csrf protection is the strongest because Nelly cryptographically 
 ***
 
 
-#### `dangerous-none`
+#### `none`
 Nelly does not protect you against any csrf attack. Use this if your route does not need any csrf protection (for example only static content) or if you implemented csrf protection in your backend
