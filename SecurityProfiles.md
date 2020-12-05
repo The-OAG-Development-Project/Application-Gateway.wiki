@@ -27,7 +27,7 @@ A security profile consists of the following configuration values:
 
 Nelly implements the following strategies for csrf protection.
 
-#### `doubleSubmitCookie`
+#### `double-submit-cookie`
 
 With this mode Nelly requires the `csrf` cookie in the `X-CSRF-TOKEN` header. This method of csrf protection in only applicable for XHR requests and recommened when you have a singe page application. If you use form posts you can also add the token as a hidden field with name `CSRFToken` to the form.
 
