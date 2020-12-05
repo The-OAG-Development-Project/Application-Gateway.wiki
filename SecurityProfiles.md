@@ -27,14 +27,6 @@ A security profile consists of the following configuration values:
 
 Nelly implements the following strategies for csrf protection.
 
-#### `samesite-strict-cookie`
-
-With this mode Nelly uses a same-site strict cookie to protect your users from csrf attacks. During login nelly checks if the users browser implement the same-site stric cookie behaviour. If the browser does not implement the csrf strict cookie nelly will show an error page to the user.
-
-Most browsers except of ie do implement the same-site strict cookie. See https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie/SameSite
-***
-
-
 #### `doubleSubmitCookie`
 
 With this mode Nelly requires the `csrf` cookie in the `X-CSRF-TOKEN` header. This method of csrf protection in only applicable for XHR requests and recommened when you have a singe page application. If you use form posts you can also add the token as a hidden field with name `CSRFToken` to the form.
@@ -70,6 +62,12 @@ This method of csrf protection is the strongest because Nelly cryptographically 
 ```
 ***
 
+#### `samesite-strict-cookie` (not yet implemented)
+
+With this mode Nelly uses a same-site strict cookie to protect your users from csrf attacks. During login nelly checks if the users browser implement the same-site stric cookie behaviour. If the browser does not implement the csrf strict cookie nelly will show an error page to the user.
+
+Most browsers except of ie do implement the same-site strict cookie. See https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie/SameSite
+***
 
 #### `none`
 Nelly does not protect you against any csrf attack. Use this if your route does not need any csrf protection (for example only static content) or if you implemented csrf protection in your backend
