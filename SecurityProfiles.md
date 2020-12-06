@@ -54,7 +54,7 @@ This method of csrf protection is the strongest because Nelly cryptographically 
         var res = o.apply(this, arguments);
         var err = new Error();
         if (!csrfSafeMethod(arguments[0])) {
-            this.setRequestHeader('X-CSRF-PROTECTION', csrf_token);
+            this.setRequestHeader('X-CSRF-TOKEN', csrf_token);
         }
         return res;
     };
