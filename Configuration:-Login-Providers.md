@@ -15,12 +15,6 @@ loginProviders:
       scopes: [ "openid", "email" ]
 ```
 
-## Sign-in endpoint
-
-The name of the login provider specifies the Sign-in endpoint your application needs to call to login the user. The Sign-in endpoint is always `/auth/{name of the login provider}/login`
-
-For the example before your application need redirect the user `to https://example.com/auth/youriam/login`
-
 ## Configuration
 
 ### Type
@@ -48,6 +42,14 @@ See also:
 #### GitHub 
 
 Because GitHub authentication is also based on Oauth2 (Like OpenID-Connect is based on Oauth2) the configuration is very similar with the only difference that you need to request at least `user` and `email` as scopes. If you want to use the GitHub API on behalt of the user with your application you can specify additional scopes. You can find more information about GitHub specific scopes at [https://developer.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/](https://developer.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/)
+
+
+## Sign-in endpoint
+
+The name of the login provider specifies the Sign-in endpoint your application needs to call to login the user. The Sign-in endpoint is always `/auth/{name of the login provider}/login`
+
+For the example before your application need redirect the user `to https://example.com/auth/youriam/login`
+
 
 ## Sample configuration for different identity providers
 
