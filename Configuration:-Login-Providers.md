@@ -17,7 +17,7 @@ loginProviders:
 
 ## Configuration
 
-### Type
+### `type`
 
 The `type` setting specifies which login provider implementation will be used. The `with` settings then sets the specific configuration for this login provider.
 
@@ -25,7 +25,13 @@ Currently, the following two type providers are supported:
 - `oidc` can be used for any public or private identity provider that implements oidc
 - `github` implements GitHub Oauth2 based authentication
 
-#### OpenId-Connect
+#### `with`
+
+The `with` property specifies additional settings for the login provider. Please find the detailed configuration bellow:
+
+## Login Provider Types
+
+### OpenId-Connect
 
 Nelly implements OpenId-Connect based authentication with the auth-code flow.
 
@@ -39,7 +45,7 @@ Nelly implements OpenId-Connect based authentication with the auth-code flow.
 See also:
 * [https://developer.okta.com/blog/2018/04/10/oauth-authorization-code-grant-type](https://developer.okta.com/blog/2018/04/10/oauth-authorization-code-grant-type)
 
-#### GitHub 
+### GitHub 
 
 Because GitHub authentication is also based on Oauth2 (Like OpenID-Connect is based on Oauth2) the configuration is very similar with the only difference that you need to request at least `user` and `email` as scopes. If you want to use the GitHub API on behalt of the user with your application you can specify additional scopes. You can find more information about GitHub specific scopes at [https://developer.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/](https://developer.github.com/apps/building-oauth-apps/understanding-scopes-for-oauth-apps/)
 
