@@ -1,5 +1,43 @@
 Security profiles allow you to define different security behavior for different routes. Nelly already comes with a predefined set of security profiles that cover most use-cases. However, you can always add your own profile in the config file or overwrite a default security profile.
 
+Example:
+
+```yaml
+securityProfiles:
+  webapplication:
+    allowedMethods: [ "GET", "PUT", "POST", "PATCH", "DELETE", "OPTIONS", "HEAD" ]
+    csrfProtection: samesite-strict-cookie
+    csrfSafeMethods: [ "GET", "OPTIONS", "HEAD" ]
+    responseHeaders:
+      Server: <<remove>>
+      X-Powered-By: <<remove>>
+      X-XSS-Protection: 1; mode=block;
+      X-Frame-Options: SAMEORIGIN
+      X-Content-Type-Options: nosniff
+      Referrer-Policy: strict-origin-when-cross-origin
+      Content-Security-Policy: upgrade-insecure-requests;base-uri 'self';object-src 'self'
+      Permissions-Policy: geolocation=(),notifications=(),push=(),microphone=(),camera=(),speaker=(),vibrate=(),fullscreen=(),payment=(),usb=(),magnetometer=(),gyroscope=(),accelerometer=()
+      Strict-Transport-Security: max-age=31536000; includeSubDomains
+```
+
+## Configuration
+
+### `allowedMethods`
+
+Defines the allowed HTTP method. Requests with HTTP methods that are not whitelisted will be blocked with a `405 Method Not Allowed` response.
+
+### `csrfProtection`
+
+Defines the type of CSRF Protection. Please check [here](#CSRF Protections) for more details.
+
+#### `csrfSafeMethods`
+
+Defines the list of HTTP methods that are excluded from the CSRF protection.
+
+#### `responseHeaders`
+
+Defines actions for response header. 
+
 
 ## Predefined Profiles:
 
