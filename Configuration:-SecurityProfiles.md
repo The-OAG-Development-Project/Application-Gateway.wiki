@@ -30,13 +30,16 @@ Defines the allowed HTTP method. Requests with HTTP methods that are not whiteli
 
 Defines the type of CSRF Protection. Please check [here](#CSRF Protections) for more details.
 
-#### `csrfSafeMethods`
+### `csrfSafeMethods`
 
 Defines the list of HTTP methods that are excluded from the CSRF protection.
 
-#### `responseHeaders`
+### `responseHeaders`
 
-Defines actions for response header. 
+Defines actions for response headers. Currently, the following types are supported:
+
+* `<<remove>>` Removes the header from the response.
+* `value` sets or overwrites the header in the response.
 
 
 ## Predefined Profiles:
