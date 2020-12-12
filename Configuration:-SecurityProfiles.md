@@ -103,11 +103,11 @@ This method of csrf protection is the strongest because Nelly cryptographically 
 ```
 ***
 
-#### `samesite-strict-cookie` (not yet implemented)
+#### `samesite-strict-cookie`
 
-With this mode Nelly uses a same-site strict cookie to protect your users from csrf attacks. During login nelly checks if the users browser implement the same-site stric cookie behaviour. If the browser does not implement the csrf strict cookie nelly will show an error page to the user.
+With this mode Nelly uses a same-site strict cookie to protect your users from csrf attacks.
 
-Most browsers except of ie do implement the same-site strict cookie. See https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie/SameSite
+Most browsers except of ie do implement the same-site strict cookie. See https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie/SameSite.
 ***
 
 #### `none`
