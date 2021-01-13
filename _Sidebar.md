@@ -5,6 +5,6 @@
     + [Login Providers](https://github.com/gianlucafrei/nellygateway/wiki/Configuration:-Login-Providers)
     + [Routes](https://github.com/gianlucafrei/nellygateway/wiki/Configuration:-Routes)
     + [Security Profiles](https://github.com/gianlucafrei/nellygateway/wiki/Configuration:-SecurityProfiles)
-    + [Session Behaviour]
+    + [Session Behaviour](https://github.com/gianlucafrei/nellygateway/wiki/Configuration:-Session-Behaviour)
   * [How To's]
     + [Deploy Nelly on Azure]
