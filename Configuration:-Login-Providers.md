@@ -1,4 +1,4 @@
-Nelly uses the concept of login providers for all kinds of authentication. With the login providers' settings, you can specify one or multiple ways users can authenticate themselves.
+OWASP Application Gateway uses the concept of login providers for all kinds of authentication. With the login providers' settings, you can specify one or multiple ways users can authenticate themselves.
 
 Example:
 
@@ -33,13 +33,13 @@ The `with` property specifies additional settings for the login provider. Please
 
 ### OpenId-Connect
 
-Nelly implements OpenId-Connect based authentication with the auth-code flow.
+OWAG implements OpenId-Connect based authentication with the auth-code flow.
 
 - `authEndpoint`: Specifies where URI of the authorization endpoint. The user will be redirected to this url
-- `tokenEndpoint`: Specifies the token endpoint from where Nelly can load the access and id token after the user was redirected back
-- `clientId`: Specifies the OAuth2 client id that is used by nelly
-- `clientSecret`: Specifies the Oauth2 client secret that is sent by Nelly when the token endpoint is called. Danger: This is usually a sensitive value. It is therefore recommended to inject it via a PATH variable during runtime with the env: `prefix`.
-- `scopes`: Specifies the list of scopes that Nelly requests from the identity provider. Technically only `openid` is required, but you can also add additional scopes like `email` or idp specific scopes.
+- `tokenEndpoint`: Specifies the token endpoint from where OWAG can load the access and id token after the user was redirected back
+- `clientId`: Specifies the OAuth2 client id that is used by OWAG
+- `clientSecret`: Specifies the Oauth2 client secret that is sent by OWAG when the token endpoint is called. Danger: This is usually a sensitive value. It is therefore recommended to inject it via a PATH variable during runtime with the env: `prefix`.
+- `scopes`: Specifies the list of scopes that OWAG requests from the identity provider. Technically only `openid` is required, but you can also add additional scopes like `email` or idp specific scopes.
 
 
 See also:
