@@ -1,4 +1,4 @@
-Security profiles allow you to define different security behavior for different routes. Nelly already comes with a predefined set of security profiles that cover most use-cases. However, you can always add your own profile in the config file or overwrite a default security profile.
+Security profiles allow you to define different security behavior for different routes. OWAG already comes with a predefined set of security profiles that cover most use-cases. However, you can always add your own profile in the config file or overwrite a default security profile.
 
 Example:
 
@@ -47,7 +47,7 @@ Defines actions for response headers. Currently, the following types are support
 * `static`: This is for static content. It adds default security headers and only allowed the GET, HEAD, and OPTIONS method. If you have a single page application this is profile is suitable to host static application files.
 * `webapplication`: This profile is suitable for most webapplications. It allows all default normal http methods and adds csrf protection via samesite cookie.
 * `apiforspa` Use this profile if you have an API that is called from the web-browser. It adds csrf protection with the double submit cookit pattern. You need to implement the custom header when you call the api from your code.
-* `apifornonebrowsers`  Use this profile only for apis that are not called from the browser. It removes most security functionality of Nelly.
+* `apifornonebrowsers`  Use this profile only for apis that are not called from the browser. It removes most security functionality of OWAG.
 
 You can see the detailed configuration of all predefined profiles in the default configuration file: https://github.com/gianlucafrei/nellygateway/blob/main/nellygateway/src/main/resources/default-config.yaml
 
@@ -60,19 +60,19 @@ A security profile consists of the following configuration values:
    csrfProtection: doubleSubmitCookie # type of csrf protection
    responseHeaders: #Here you can add a set of response header
       Server: <<remove>> # Use <<remove>> to remove a header from the backend response
-      X-Content-Type-Options: nosniff # Nelly adds the X-Content-Type-Options with the nosniff value to each response. Existing header will be overwritten.
+      X-Content-Type-Options: nosniff # OWAG adds the X-Content-Type-Options with the nosniff value to each response. Existing header will be overwritten.
       ... # You can add as many different headers as you want
 ```
 
 ### CSRF Protections
 
-Nelly implements the following strategies for csrf protection.
+OWAG implements the following strategies for csrf protection.
 
 #### `double-submit-cookie`
 
-With this mode Nelly requires the `csrf` cookie in the `X-CSRF-TOKEN` header. This method of csrf protection in only applicable for XHR requests and recommened when you have a singe page application. If you use form posts you can also add the token as a hidden field with name `CSRFToken` to the form.
+With this mode OWAG requires the `csrf` cookie in the `X-CSRF-TOKEN` header. This method of csrf protection in only applicable for XHR requests and recommened when you have a singe page application. If you use form posts you can also add the token as a hidden field with name `CSRFToken` to the form.
 
-This method of csrf protection is the strongest because Nelly cryptographically binds the csrf cookie to the session cookie, but the downside of this method is that your application needs to implement the following logic for every XHR request:
+This method of csrf protection is the strongest because OWAG cryptographically binds the csrf cookie to the session cookie, but the downside of this method is that your application needs to implement the following logic for every XHR request:
 ```js
 <script type="text/javascript">
     function getCookie(name) {
@@ -105,10 +105,10 @@ This method of csrf protection is the strongest because Nelly cryptographically 
 
 #### `samesite-strict-cookie`
 
-With this mode Nelly uses a same-site strict cookie to protect your users from csrf attacks.
+With this mode, OWAG uses a same-site strict cookie to protect your users from csrf attacks.
 
-Most browsers except of ie do implement the same-site strict cookie. See https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie/SameSite.
+Most browsers except ie do implement the same-site strict cookie. See https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie/SameSite.
 ***
 
 #### `none`
-Nelly does not protect you against any csrf attack. Use this if your route does not need any csrf protection (for example only static content) or if you implemented csrf protection in your backend
+OWAG does not protect you against any csrf attack. Use this if your route does not need any csrf protection (for example only static content) or if you implemented csrf protection in your backend
