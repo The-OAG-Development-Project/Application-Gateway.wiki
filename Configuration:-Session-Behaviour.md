@@ -1,4 +1,4 @@
-The session behavior section of the configuration defines how Nellygateway handles sessions.
+The session behavior section of the configuration defines how OWAG handles sessions.
 
 Example:
 
@@ -20,7 +20,7 @@ The default value is 3600.
 
 ### `renewWhenLessThan`
 
-If defined, this setting can be used to have a rolling session behavior. If Nelly gets a request with a token that is still valid but for less than the specified value Nelly refreshes the session and issues a new session with the `sessionDuration` length. If the value is <= 0 or not defined the user needs to sign in again after the session is expired. The default value is 1800.
+If defined, this setting can be used to have a rolling session behavior. If OWAG gets a request with a token that is still valid but for less than the specified value OWAG refreshes the session and issues a new session with the `sessionDuration` length. If the value is <= 0 or not defined the user needs to sign in again after the session is expired. The default value is 1800.
 
 ### `redirectLoginSuccess`
 
