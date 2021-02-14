@@ -44,5 +44,12 @@ We recommend to keep the default for the same reason as stated for `forwardIncom
 
 ### `maxLengthAdditionalTraceInfo`
 Default 254
+
 Possible values: 0..max Int
 Defines the maximum length that is accepted as incoming (i.e. sent by upstream system) additional trace info. Should be as short as possible. Some trace implementations may ignore this value when for example it is specified how long the additional trace info can be.
+
+### `sendTraceResponse`
+Default: false
+
+Possible values: true, false
+
