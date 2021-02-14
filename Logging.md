@@ -1,3 +1,5 @@
+In this section we explain how the log subsystem is configured.
+
 You configure the log in file application.yaml found in the resources folder of OAG.
 There the section logging: is relevant. This section is standard SpringBoot and you can find details about log configuration [for example here](https://howtodoinjava.com/spring-boot2/logging/configure-logging-application-yml/).
 
