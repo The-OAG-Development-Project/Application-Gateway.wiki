@@ -58,8 +58,8 @@ Default: w3cTrace\
 Possible values: w3cTrace, simpleTrace, noTrace, <Beanname of custom trace implementation see [here](https://github.com/gianlucafrei/Application-Gateway/wiki/Tracing,-Log-Correlation)>\
 * `w3cTrace`: Uses http-headers for upstream and downstream trace id communication as specified by [W3C Trace Context](https://w3c.github.io/trace-context/). Ignores `maxLengthIncomingTrace`as the length of a trace id is specified. Supports all other configuration options. Does not need any `traceImplSpecificSettings`.
 * `simpleTrace`: Creates a random UUID as trace id. Ignores the following configuration settings: `acceptAdditionalTraceInfo`,`maxLengthAdditionalTraceInfo` because it does not support any additional trace information beside the trace id. Uses as a default http-header X-Correlation-Id to communicate the trace id to upstream (depending on setting `sendTraceResponse`) and downstream systems. This can be customized by providing the following `traceImplSpecificSettings`:
-** `headerName: <X-your-header>`
-* `noTrace`: Disabled tracing. Does not create or use any trace id. This effectively disables the trace sub-system - which we do not recommend.
+  * `headerName: <X-your-header>`
+* `noTrace`: Disabe tracing. Does not create or use any trace id. This effectively disables the trace sub-system - which we do not recommend.
 * Custom trace implementation: You can write your own trace implementation if you need. See [here](https://github.com/gianlucafrei/Application-Gateway/wiki/Tracing,-Log-Correlation) for instructions.
 
 ## Configuring how the trace id is written to the log
