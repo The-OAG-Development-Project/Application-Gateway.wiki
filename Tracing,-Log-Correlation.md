@@ -1,3 +1,5 @@
+In this section we explain how you can hook your own trace implementation into the trace subsystem.
+
 If you need, you can write your own implementation for tracing / log correlation.\
 As a good point to start you may take a look at class `...logging.simpleTrace.SimpleTraceContext`.
 
