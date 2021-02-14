@@ -26,19 +26,19 @@ traceProfile:
 The section name where tracing / log correlation relevant configuration is specified.
 
 ### `forwardIncomingTrace`
-Default: false.
-Possible values: true, false
+Default: false.\
+Possible values: true, false\
 Defines if an incoming trace id from an upstream system should be used by OAG internally and forwarded to downstream systems.
 We recommend to keep the default value. Especially when OAG is the entry point into a trust zone (i.e. sits at the trust boundary). False means, that OAG always creates a new unique trace id for every request received from upstream systems and sends this to downstream systems.
 
 ### `maxLengthIncomingTrace`
-Default 254
-Possible values: 0..max Int
+Default 254\
+Possible values: 0..max Int\
 Defines the maximum length that is accepted as an incoming (i.e. sent by upstream system) trace id. Should be as short as possible. Some trace implementations may ignore this value when for example it is specified how long the trace id can be.
 
 ### `acceptAdditionalTraceInfo`
-Default: false
-Possible values: true, false
+Default: false\
+Possible values: true, false\
 Defines if secondary trace info provided by upstream systems should be accepted by OAG (potentially internally used) and sent to downstream systems.
 We recommend to keep the default for the same reason as stated for `forwardIncomingTrace`. Some trace implementations may not support secondary trace information in which case this setting is ignored.
 
