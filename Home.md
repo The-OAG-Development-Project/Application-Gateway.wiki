@@ -1,3 +1,5 @@
+This Wiki contains the documentation of the OWASP Application Gateway (OAG).
+
 ##### Table of Contents
 
 - [Wiki Home](https://github.com/gianlucafrei/nellygateway/wiki)
