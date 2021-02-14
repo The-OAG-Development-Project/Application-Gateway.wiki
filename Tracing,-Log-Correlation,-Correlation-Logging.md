@@ -60,7 +60,7 @@ Possible values: w3cTrace, simpleTrace, noTrace, <Beanname of custom trace imple
 * `simpleTrace`: Creates a random UUID as trace id. Ignores the following configuration settings: `acceptAdditionalTraceInfo`,`maxLengthAdditionalTraceInfo` because it does not support any additional trace information beside the trace id. Uses as a default http-header X-Correlation-Id to communicate the trace id to upstream (depending on setting `sendTraceResponse`) and downstream systems. This can be customized by providing the following `traceImplSpecificSettings`:
   * `headerName: <X-your-header>`
 * `noTrace`: Disabe tracing. Does not create or use any trace id. This effectively disables the trace sub-system - which we do not recommend.
-* Custom trace implementation: You can write your own trace implementation if you need. See [here](https://github.com/gianlucafrei/Application-Gateway/wiki/Tracing,-Log-Correlation) for instructions.
+* **Custom **trace implementation: You can write your own trace implementation if you need. See [here](https://github.com/gianlucafrei/Application-Gateway/wiki/Tracing,-Log-Correlation) for instructions.
 
 ## Configuring how the trace id is written to the log
 In the file `application.yaml` you can change the log-pattern to match your needs where and how the trace id is logged with each statement. The trace id is available in the variable `oag.CorrId`. In the log pattern you can therefore use `%X{oag.CorrId}` to print the trace id.
