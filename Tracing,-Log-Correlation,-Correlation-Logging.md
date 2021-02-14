@@ -23,7 +23,8 @@ traceProfile:
 ## Attributes of the configuration
 
 ### `traceProfile`
-The section name where tracing / log correlation relevant configuration is specified.
+The section name where tracing / log correlation relevant configuration is specified.\
+Note that the exact means how trace information is sent to downstream and upstream systems (i.e. what http header names are used) is trace implementation specific and documented and defined by the trace implementation. Whatever additional information is required to be configured should be put in `traceImplSpecificSettings`.
 
 ### `forwardIncomingTrace`
 Default: false.\
@@ -43,13 +44,24 @@ Defines if secondary trace info provided by upstream systems should be accepted 
 We recommend to keep the default for the same reason as stated for `forwardIncomingTrace`. Some trace implementations may not support secondary trace information in which case this setting is ignored.
 
 ### `maxLengthAdditionalTraceInfo`
-Default 254
-
-Possible values: 0..max Int
+Default 254\
+Possible values: 0..max Int\
 Defines the maximum length that is accepted as incoming (i.e. sent by upstream system) additional trace info. Should be as short as possible. Some trace implementations may ignore this value when for example it is specified how long the additional trace info can be.
 
 ### `sendTraceResponse`
-Default: false
+Default: false\
+Possible values: true, false\
+Defines if OAG should send the used trace id to upstream systems. This may be useful to simply debugging from the client side.
 
-Possible values: true, false
+### `type`
+Default: w3cTrace\
+Possible values: w3cTrace, simpleTrace, noTrace, <Beanname of custom trace implementation see [here](https://github.com/gianlucafrei/Application-Gateway/wiki/Tracing,-Log-Correlation)>\
+* `w3cTrace`: Uses http-headers for upstream and downstream trace id communication as specified by [W3C Trace Context](https://w3c.github.io/trace-context/). Ignores `maxLengthIncomingTrace`as the length of a trace id is specified. Supports all other configuration options. Does not need any `traceImplSpecificSettings`.
+* `simpleTrace`: Creates a random UUID as trace id. Ignores the following configuration settings: `acceptAdditionalTraceInfo`,`maxLengthAdditionalTraceInfo` because it does not support any additional trace information beside the trace id. Uses as a default http-header X-Correlation-Id to communicate the trace id to upstream (depending on setting `sendTraceResponse`) and downstream systems. This can be customized by providing the following `traceImplSpecificSettings`:
+** `headerName: <X-your-header>`
+* `noTrace`: Disabled tracing. Does not create or use any trace id. This effectively disables the trace sub-system - which we do not recommend.
+* Custom trace implementation: You can write your own trace implementation if you need. See [here](https://github.com/gianlucafrei/Application-Gateway/wiki/Tracing,-Log-Correlation) for instructions.
+
+## Configuring how the trace id is written to the log
+In the file `application.yaml` you can change the log-pattern to match your needs where and how the trace id is logged with each statement. The trace id is available in the variable `oag.CorrId`. In the log pattern you can therefore use `%X{oag.CorrId}` to print the trace id.
 
