@@ -7,6 +7,9 @@
     + [Routes](https://github.com/gianlucafrei/nellygateway/wiki/Configuration:-Routes)
     + [Security Profiles](https://github.com/gianlucafrei/nellygateway/wiki/Configuration:-SecurityProfiles)
     + [Session Behaviour](https://github.com/gianlucafrei/nellygateway/wiki/Configuration:-Session-Behaviour)
+    + [Tracing / Log Correlation](https://github.com/gianlucafrei/Application-Gateway/wiki/Tracing---Log-Correlation---Correlation-Logging)
+    + [Logging](https://github.com/gianlucafrei/Application-Gateway/wiki/Logging)
   * [Custom code extensions](https://github.com/gianlucafrei/Application-Gateway/wiki/Custom-(code)-extensions)
+    + [Tracing / Log Correlation](https://github.com/gianlucafrei/Application-Gateway/wiki/Tracing---Log-Correlation)
   * [How To's]
     + [Deploy Nelly on Azure]
