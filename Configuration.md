@@ -1,1 +1,4 @@
-todo
+This section introduces you to the configuration of OAG. It explains what configuration exists and how they work.
+Configuration is available in the main configuration file called default-config.yaml (default configuration found in the ressources folder of OAG). It can be overriden by providing your own config.yaml file in the environment variable oag.configPath (in which case the default settings would be overriden with your definitions).
+
+Besides this master configuration file (default-config.yaml resp. your own config.yaml) there exists the file application.yaml (in the ressources folder of OAG) where you define general log settings as well as spring filters. Usually you will not have to edit this file.
