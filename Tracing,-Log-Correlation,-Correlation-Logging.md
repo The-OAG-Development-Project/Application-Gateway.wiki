@@ -1,3 +1,5 @@
+In this section we explain how the trace subsystem is configured.
+
 OAG comes with a set of tracing implementations. A unique trace id is applied to each request reaching OAG.
 OAG can be configured if it should accept passed in trace id's from the caller (which we usually do not recommend).
 
