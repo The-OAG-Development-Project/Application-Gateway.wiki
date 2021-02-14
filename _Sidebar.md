@@ -6,5 +6,6 @@
     + [Routes](https://github.com/gianlucafrei/nellygateway/wiki/Configuration:-Routes)
     + [Security Profiles](https://github.com/gianlucafrei/nellygateway/wiki/Configuration:-SecurityProfiles)
     + [Session Behaviour](https://github.com/gianlucafrei/nellygateway/wiki/Configuration:-Session-Behaviour)
+  * [Custom code extensions](https://github.com/gianlucafrei/Application-Gateway/wiki/Custom-(code)-extensions)
   * [How To's]
     + [Deploy Nelly on Azure]
