@@ -15,3 +15,4 @@ This Wiki contains the documentation of the OWASP Application Gateway (OAG).
     + [Tracing / Log Correlation](https://github.com/gianlucafrei/Application-Gateway/wiki/Tracing,-Log-Correlation)
   * [How To's]
     + [Deploy Nelly on Azure]
+    + [OAG URLs and whitelisting required](https://github.com/gianlucafrei/Application-Gateway/wiki/Whitelisting-of-URL's-(What-URLs-are-required-by-OAG))
