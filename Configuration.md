@@ -30,7 +30,7 @@ Defines how users can login with OAG. See: https://github.com/gianlucafrei/nelly
 
 Defines the different security profiles. Default profiles are already configured in the default configuration, but you can add a new one here. See: https://github.com/gianlucafrei/nellygateway/wiki/Configuration:-SecurityProfiles
 
-### `traceProfile
+### `traceProfile`
 
 Defines the request tracing behaviour. See: https://github.com/gianlucafrei/nellygateway/wiki/Configuration:-Session-Behaviour
 
