@@ -1,4 +1,4 @@
-This Wiki contains the documentation of the OWASP Application Gateway (OAG).
+This Wiki contains the documentation of the OWASP Application Gateway (OAG). If you think that we missed something please add an issue on GitHub.
 
 ##### Table of Contents
 
