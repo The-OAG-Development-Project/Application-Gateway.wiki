@@ -18,7 +18,7 @@ You can reference environment variables by using `env:<ENV_NAME>`. This way duri
 Defines the external URI of your OAG instance. It is important that you configure a https url for production instances of OAG.
 Default to `http://localhost:8080`.
 
-### `routes
+### `routes`
 
 Defines how traffic is route through OAG. See: https://github.com/gianlucafrei/Application-Gateway/wiki/Configuration:-Routes
 
