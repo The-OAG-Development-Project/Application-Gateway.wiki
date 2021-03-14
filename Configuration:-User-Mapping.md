@@ -24,6 +24,28 @@ If the backend does not support jwt based authentication the `header-mapping` ca
           email:          userModel:email
 ```
 
+- `headerName`: Defines the header in which the jwt will be transported to the backend.
+- `headerPrefix`: Prefix that is added before the jwt.
+- `audience` Value of the audience claim of the jwt. Can be any string or "<<route-url>>" which will use the url of the route as audience value.
+- `issuer`: Issuer value for all strings. The special value `<<hostUri>>` will use the URI of OAG as defined in the main configuration.
+- `tokenLifetimeSeconds` Defines how long the jwt tokens are valid. The token are cached and used for multiple request to the backend.
+- `signatureImplementation` Defines which implementation for the jwt signature provider is used. Currently the supported values are: `stub`.
+- `signatureSettings` Settings for the jwt signature provider.
+- `mappings` List of additional claims. Key is the name of the claim in the jwt token. See below:
+
+### Mappings
+
+The following type of mappings are supported:
+
+- "<<user-id>>" References the if of the user.
+- "<<login-provider>>" Referenced the login provider of the user session.
+- "constant:<value>" Adds a constant value to the jwt. e.g. `foo: constant:bar` adds a claim "foo" with value "bar" to the token.
+- "userModel:<reference>" Add a value from the user model. e.g.: `email: userModel:email` adds a claim "email" with the email of the user
+
+
+
+
+
 ## No-Mapping
 
 ```
