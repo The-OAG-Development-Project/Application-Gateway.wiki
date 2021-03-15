@@ -41,6 +41,9 @@ Defines actions for response headers. Currently, the following types are support
 * `<<remove>>` Removes the header from the response.
 * `value` sets or overwrites the header in the response.
 
+### `userMapping`
+
+Defines the way how OAG tells the backend who the user is. See also: [User Mapping](https://github.com/gianlucafrei/Application-Gateway/wiki/Configuration:-User-Mapping)
 
 ## Predefined Profiles:
 
