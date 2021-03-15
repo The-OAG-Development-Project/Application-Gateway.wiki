@@ -6,7 +6,9 @@ If the backend does not support jwt based authentication, the `header-mapping` c
 
 # JWT-Mapping
 
-```
+```yaml
+securityProfiles:
+  webapplication:
     userMapping:
       type: "jwt-mapping"
       settings:
@@ -21,6 +23,7 @@ If the backend does not support jwt based authentication, the `header-mapping` c
           provider:       <<login-provider>>
           email_verified: userModel:email_verified
           email:          userModel:email
+          proxy:          "constant:OWASP Application Gateway"
 ```
 
 - `headerName`: Defines the header in which the jwt will be transported to the backend.
@@ -34,20 +37,47 @@ If the backend does not support jwt based authentication, the `header-mapping` c
 
 ### Mappings
 
-The following type of mappings are supported:
+The following claims are always added to the jwt token:
+
+- `sub` Id of the user
+- `aud` Audience value as defined in the settings above
+- `iat`, `nbf` Time when the jwt token was issued by OAG
+- `exp` Expiry time of the jwt token. (iat + tokenLifetime)
+- `iss` Issuer value as defined in the settings above
+- `jti` Random 64bit hex value as token identifier
+
+Additional claims can be configured via the mapping settings. The following type of mappings are supported:
 
 - `<<user-id>>` References the if of the user.
 - `<<login-provider>>` Referenced the login provider of the user session.
 - `constant:<value>` Adds a constant value to the jwt. e.g. `foo: constant:bar` adds a claim "foo" with value "bar" to the token.
 - `userModel:<reference>` Add a value from the user model. e.g.: `email: userModel:email` adds a claim "email" with the email of the user
 
+The above configuration would create a JWT token that looks like the following:
 
-
-
+```json
+{
+  "alg": "HS256"
+}.{
+  "sub": "103163944583022701974",
+  "aud": "https://httpbin.org",
+  "proxy": "OWASP Application Gateway",
+  "nbf": 1615794294,
+  "email_verified": "true",
+  "provider": "google",
+  "iss": "http://localhost:8080",
+  "exp": 1615794324,
+  "iat": 1615794294,
+  "jti": "d537dae82ef13f16",
+  "email": "user@email.com"
+}.[Signature]
+```
 
 ## No-Mapping
 
-```
+```yaml
+securityProfiles:
+  webapplication:    
     userMapping:
       type: "no-mapping"
       settings: {}
@@ -55,7 +85,7 @@ The following type of mappings are supported:
 
 ## Header-Mapping
 
-```
+```yaml
 securityProfiles:
   webapplication:
     userMapping:
