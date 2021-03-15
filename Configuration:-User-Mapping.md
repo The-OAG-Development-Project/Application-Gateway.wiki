@@ -55,7 +55,7 @@ Additional claims can be configured via the mapping settings. The following type
 
 The above configuration would create a JWT token that looks like the following:
 
-```json
+```
 {
   "alg": "HS256"
 }.{
