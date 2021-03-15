@@ -26,6 +26,8 @@ securityProfiles:
           proxy:          "constant:OWASP Application Gateway"
 ```
 
+### Settings
+
 - `headerName`: Defines the header in which the jwt will be transported to the backend.
 - `headerPrefix`: Prefix that is added before the jwt.
 - `audience` Value of the audience claim of the jwt. Can be any string or "<<route-url>>" which will use the url of the route as audience value.
