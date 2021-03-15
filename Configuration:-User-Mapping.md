@@ -75,6 +75,8 @@ The above configuration would create a JWT token that looks like the following:
 
 ## No-Mapping
 
+If OAG should not attach any information about the user to the request the following setting can be used:
+
 ```yaml
 securityProfiles:
   webapplication:    
@@ -85,6 +87,14 @@ securityProfiles:
 
 ## Header-Mapping
 
+If transporting the user information in a jwt token is not an option, the header-mapping can be used as an alternative.
+
+> :warning: **Please be careful when using the header-mapping because it's less secure than the jwt-mapping.**
+
+When the header mapping is used, the following two additional security measures are needed:
+* Make sure the backend can only be reached by OAG through network configuration (Anyone can craft headers that look like this)
+* Add a shared secret (api key) to the request and verify it's presence on the backend.
+
 ```yaml
 securityProfiles:
   webapplication:
@@ -94,4 +104,5 @@ securityProfiles:
         mappings:
           X-USER-PROVIDER: <<login-provider>>
           X-USER-ID: <<user-id>>
+          Authorization: env:APIKEY
 ```
