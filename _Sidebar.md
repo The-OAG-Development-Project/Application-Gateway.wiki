@@ -8,7 +8,7 @@
     + [Security Profiles](https://github.com/gianlucafrei/nellygateway/wiki/Configuration:-SecurityProfiles)
     + [Session Behaviour](https://github.com/gianlucafrei/nellygateway/wiki/Configuration:-Session-Behaviour)
     + [Tracing / Log Correlation](https://github.com/gianlucafrei/Application-Gateway/wiki/Tracing,-Log-Correlation,-Correlation-Logging)
-    + [Downstream Authentication](https://github.com/gianlucafrei/Application-Gateway/wiki/Configuration:-DownstreamAuthentication)
+    + [User Mapping](https://github.com/gianlucafrei/Application-Gateway/wiki/Configuration:-User-Mapping)
   * [Custom code extensions](https://github.com/gianlucafrei/Application-Gateway/wiki/Custom-(code)-extensions)
     + [Logging](https://github.com/gianlucafrei/Application-Gateway/wiki/Logging)
     + [Tracing / Log Correlation](https://github.com/gianlucafrei/Application-Gateway/wiki/Tracing,-Log-Correlation)
