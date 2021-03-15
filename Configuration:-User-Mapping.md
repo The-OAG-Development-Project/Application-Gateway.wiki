@@ -59,8 +59,8 @@ The above configuration would create a JWT token that looks like the following:
 {
   "alg": "HS256"
 }.{
-  "sub": "103163944583022701974",
-  "aud": "https://httpbin.org",
+  "sub": "0000000000000000000000",
+  "aud": "https://backendurl.org",
   "proxy": "OWASP Application Gateway",
   "nbf": 1615794294,
   "email_verified": "true",
