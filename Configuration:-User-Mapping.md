@@ -47,6 +47,7 @@ The following claims are always added to the jwt token:
 - `exp` Expiry time of the jwt token. (iat + tokenLifetime)
 - `iss` Issuer value as defined in the settings above
 - `jti` Random 64bit hex value as token identifier
+- `provider` The name of the login provider that the user used as defined in the loginProviders settings.
 
 Additional claims can be configured via the mapping settings. The following type of mappings are supported:
 
