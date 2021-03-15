@@ -1,9 +1,8 @@
-The user mapping configuration defines how OAG tells the backend who the user is. There are currently three types of user mapping supported. The default one is the `jwt-mapping` which transports the user information in a signed jwt token. This has the advantage that the user information cannot be forged by anyone who does not have access to the key. With the jwt-mapping the backend system must validate the token. The jwt-mapping recommended method.
+The user mapping configuration defines how OAG tells the backend which the user is. There are currently three types of user mapping supported. The default one is the jwt-mapping which transports the user information in a signed jwt token. This has the advantage that the user information cannot be forged by anyone who does not have access to the key. With the `jwt-mapping`, the backend system must validate the token. The jwt-mapping recommended method.
 
+If the backend does not validate the token, the `no-mapping can` be used, which does not add any user information to the request. This might be useful for a server that hosts only public static files like a SPA frontend and does not need any authentication.
 
-If the backend does not validate the token the `no-mapping` can be used which does not add any information about the user to the request. This might be useful for server that hosts only public static files like an SPA frontend.
-
-If the backend does not support jwt based authentication the `header-mapping` can be used which transports the user information as plain http headers. In that case, one must make sure that the backend can only be reached by the OAG because anyone could add the same header to the request who has access to the backend.
+If the backend does not support jwt based authentication, the `header-mapping` can be used, which transports the user information as plain HTTP headers. In that case, one must make sure that the backend can only be reached by the OAG because anyone could add the same header to the request who has access to the backend.
 
 # JWT-Mapping
 
@@ -37,10 +36,10 @@ If the backend does not support jwt based authentication the `header-mapping` ca
 
 The following type of mappings are supported:
 
-- "<<user-id>>" References the if of the user.
-- "<<login-provider>>" Referenced the login provider of the user session.
-- "constant:<value>" Adds a constant value to the jwt. e.g. `foo: constant:bar` adds a claim "foo" with value "bar" to the token.
-- "userModel:<reference>" Add a value from the user model. e.g.: `email: userModel:email` adds a claim "email" with the email of the user
+- `<<user-id>>` References the if of the user.
+- `<<login-provider>>` Referenced the login provider of the user session.
+- `constant:<value>` Adds a constant value to the jwt. e.g. `foo: constant:bar` adds a claim "foo" with value "bar" to the token.
+- `userModel:<reference>` Add a value from the user model. e.g.: `email: userModel:email` adds a claim "email" with the email of the user
 
 
 
