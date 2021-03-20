@@ -35,7 +35,7 @@ securityProfiles:
 - `tokenLifetimeSeconds` Defines how long the jwt tokens are valid. The token are cached and used for multiple request to the backend.
 - `signatureImplementation` Defines which implementation for the jwt signature provider is used. Currently the supported values are: `stub`.
 - `signatureSettings` Settings for the jwt signature provider.
-- `mappings` List of additional claims. Key is the name of the claim in the jwt token. See below:
+- `mappings` List of additional claims. Key is the name of the claim in the jwt token. See [Mapping Syntax](https://github.com/gianlucafrei/Application-Gateway/wiki/Configuration:-User-Mapping#mapping-syntax)
 
 ### Mappings
 
@@ -49,7 +49,6 @@ The following claims are always added to the jwt token:
 - `jti` Random 64bit hex value as token identifier
 - `provider` The name of the login provider that the user used as defined in the loginProviders settings.
 
-Additional claims can be configured via the mapping settings. See [Mapping Syntax](https://github.com/gianlucafrei/Application-Gateway/wiki/Configuration:-User-Mapping#mapping-syntax)
 
 The above configuration would create a JWT token that looks like the following:
 
