@@ -112,7 +112,9 @@ You can define custom mappings with a string templating syntax. Under the hood j
 Examples:
 - Simple strings are interpreted as constants: `OWASP Application Gateway`-> "OWASP Application Gateway"
 - Name of the login provider: `<session.provider>` -> e.g. "Google"
-- User Mapping: <mappings.email> -> user email
+- User Mapping: `<mappings.email>` -> user email
+- Complex mapping: `provider=<session.provider>` -> e.g. "provider=Google""
+You can also use if/else statements and functions in the mapping syntax if needed. See https://github.com/antlr/stringtemplate4/blob/master/doc/cheatsheet.md
 
 The session object contains the following values:
 
