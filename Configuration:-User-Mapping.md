@@ -20,10 +20,10 @@ securityProfiles:
         signatureImplementation: "stub"
         signatureSettings: {}
         mappings:
-          provider:       <<login-provider>>
-          email_verified: userModel:email_verified
-          email:          userModel:email
-          proxy:          "constant:OWASP Application Gateway"
+          provider:       <session.provider>
+          email_verified: <mappings.email_verified>
+          email:          <mappings.email>
+          proxy:          "OWASP Application Gateway"
 ```
 
 ### Settings
@@ -49,12 +49,7 @@ The following claims are always added to the jwt token:
 - `jti` Random 64bit hex value as token identifier
 - `provider` The name of the login provider that the user used as defined in the loginProviders settings.
 
-Additional claims can be configured via the mapping settings. The following type of mappings are supported:
-
-- `<<user-id>>` References the if of the user.
-- `<<login-provider>>` Referenced the login provider of the user session.
-- `constant:<value>` Adds a constant value to the jwt. e.g. `foo: constant:bar` adds a claim "foo" with value "bar" to the token.
-- `userModel:<reference>` Add a value from the user model. e.g.: `email: userModel:email` adds a claim "email" with the email of the user
+Additional claims can be configured via the mapping settings. See mappings
 
 The above configuration would create a JWT token that looks like the following:
 
@@ -109,3 +104,44 @@ securityProfiles:
           X-USER-ID: <<user-id>>
           Authorization: env:APIKEY
 ```
+
+## Mapping Syntax
+
+You can define custom mappings with a string templating syntax. Under the hood jwt-mapping and header-mapping use [stringtemplate4](https://github.com/antlr/stringtemplate4) But please be aware that complex mapping (conditionals and so on) are not tested yet. The available objects are `session` and `mappings` where the session object hold information about the user session and mappings contains all mappings from the user model.
+
+Examples:
+- Simple strings are interpreted as constants: `OWASP Application Gateway`-> "OWASP Application Gateway"
+- Name of the login provider: `<session.provider>` -> e.g. "Google"
+- User Mapping: <mappings.email> -> user email
+
+The session object contains the following values:
+
+- `<session.sessionExpSeconds>`: Session expiry time (unix timestamp)
+- `<session.remainingTimeSeconds>` Remaining session time in seconds
+- `<session.provider>` Name of the used login provider
+- `<session.id>` Id of the session
+- `<session.userId>` Id of the user
+
+The mappings object contains all mappings from the UserModel. Depends of the information for the login provider. i.e.: The oidc login provider class adds the following values to the user model if the are in the idToken from the authorization server:
+
+- `<mappings.sub>`
+- `<mappings.name>`
+- `<mappings.given_name>`
+- `<mappings.family_name>`
+- `<mappings.middle_name>`
+- `<mappings.nickname>`
+- `<mappings.preferred_username>`
+- `<mappings.profile>`
+- `<mappings.picture>`
+- `<mappings.website>`
+- `<mappings.email>`
+- `<mappings.email_verified>`
+- `<mappings.gender>`
+- `<mappings.birthdate>`
+- `<mappings.zoneinfo>`
+- `<mappings.locale>`
+- `<mappings.phone_number>`
+- `<mappings.phone_number_verified>`
+- `<mappings.address>`
+- `<mappings.updated_at>`
+
