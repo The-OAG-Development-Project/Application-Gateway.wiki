@@ -49,7 +49,7 @@ The following claims are always added to the jwt token:
 - `jti` Random 64bit hex value as token identifier
 - `provider` The name of the login provider that the user used as defined in the loginProviders settings.
 
-Additional claims can be configured via the mapping settings. See mappings
+Additional claims can be configured via the mapping settings. See [Mapping Syntax](https://github.com/gianlucafrei/Application-Gateway/wiki/Configuration:-User-Mapping#mapping-syntax)
 
 The above configuration would create a JWT token that looks like the following:
 
