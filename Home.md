@@ -10,9 +10,10 @@ This Wiki contains the documentation of the OWASP Application Gateway (OAG). If 
     + [Security Profiles](https://github.com/gianlucafrei/nellygateway/wiki/Configuration:-SecurityProfiles)
     + [Session Behaviour](https://github.com/gianlucafrei/nellygateway/wiki/Configuration:-Session-Behaviour)
     + [Tracing / Log Correlation](https://github.com/gianlucafrei/Application-Gateway/wiki/Tracing,-Log-Correlation,-Correlation-Logging)
-    + [Logging](https://github.com/gianlucafrei/Application-Gateway/wiki/Logging)
+    + [User Mapping](https://github.com/gianlucafrei/Application-Gateway/wiki/Configuration:-User-Mapping)
   * [Custom code extensions](https://github.com/gianlucafrei/Application-Gateway/wiki/Custom-(code)-extensions)
+    + [Logging](https://github.com/gianlucafrei/Application-Gateway/wiki/Logging)
     + [Tracing / Log Correlation](https://github.com/gianlucafrei/Application-Gateway/wiki/Tracing,-Log-Correlation)
   * [How To's]
-    + [Deploy OAG on Azure](https://github.com/gianlucafrei/Application-Gateway/wiki/HowTo:-Deploy-OAG-on-Azure-App-Service)
+    + [Deploy Nelly on Azure](https://github.com/gianlucafrei/Application-Gateway/wiki/HowTo:-Deploy-OAG-on-Azure-App-Service)
     + [OAG URLs and whitelisting required](https://github.com/gianlucafrei/Application-Gateway/wiki/Whitelisting-of-URL's-(What-URLs-are-required-by-OAG))
