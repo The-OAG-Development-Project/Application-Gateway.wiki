@@ -17,3 +17,5 @@ This Wiki contains the documentation of the OWASP Application Gateway (OAG). If 
   * [How To's]
     + [Deploy Nelly on Azure](https://github.com/gianlucafrei/Application-Gateway/wiki/HowTo:-Deploy-OAG-on-Azure-App-Service)
     + [OAG URLs and whitelisting required](https://github.com/gianlucafrei/Application-Gateway/wiki/Whitelisting-of-URL's-(What-URLs-are-required-by-OAG))
+
+There is also a Swagger documentation of all OAG endpoint available online: [https://app.swaggerhub.com/apis-docs/gianlucafrei/OAG/0.4#/](https://app.swaggerhub.com/apis-docs/gianlucafrei/OAG/0.4#/)
