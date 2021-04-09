@@ -81,6 +81,7 @@ For the example before your application need redirect the user `to https://examp
         clientId: < auth0 client id>
         clientSecret:  < auth0 client secret>
         scopes: [ "openid", "email" ]
+        federatedLogoutUrl: https://<yourdomain>.auth0.com/v2/logout?client_id= < auth0 client id>&returnTo=http%3A%2F%2Flocalhost%3A8080
 ```
 ### GitHub
 
