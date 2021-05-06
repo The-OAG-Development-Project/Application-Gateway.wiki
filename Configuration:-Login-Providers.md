@@ -13,6 +13,8 @@ loginProviders:
       clientId: foo
       clientSecret: env:IAM_CLIENT_SECRET
       scopes: [ "openid", "email" ]
+      federatedLogoutUrl: https://youriam.com/logout?returnTo=https%3A%2F%2Fexample.com
+
 ```
 
 ## Configuration
