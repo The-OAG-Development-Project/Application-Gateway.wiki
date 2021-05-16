@@ -10,6 +10,7 @@ GET
 
 # Response
 A JWK Set as defined in [RFC 7517](https://tools.ietf.org/html/rfc7517) in the body of the http response.
+
 `{
   "keys":[{
     "kty":"RSA",
