@@ -50,7 +50,7 @@ The following claims are always added to the jwt token:
 - `provider` The name of the login provider that the user used as defined in the loginProviders settings.
 
 
-The above configuration would create a JWT token that looks like the following:
+The above configuration would create a JWT token that looks more or less like the following:
 
 ```
 {
@@ -69,6 +69,7 @@ The above configuration would create a JWT token that looks like the following:
   "email": "user@email.com"
 }.[Signature]
 ```
+Note: For algorithms such as RS256 OAG would provide additional headers kid (key id of the signing key) and jku (url where the public key matching kid can be loaded from)
 
 ## No-Mapping
 
