@@ -13,6 +13,7 @@ Most important is proper signature validation. For this you need the public key 
 6. Verify the audience (aud claim should be as configured and expected from your application)
 7. verify the JWT according to your needs. At least this should include: See also: [OIDC](https://openid.net/specs/openid-connect-core-1_0.html) and [RFC7519](https://datatracker.ietf.org/doc/html/rfc7519)
     * exp -> not expired
+    * jti -> when you do not expect repeated calls with the same token, or to check for tokens marked as "invalid"
     * sub -> The user is granted access to the requested resource/action
 
 # Forwarded JWT of the original authentication server (OIDC server) (recommended only when OIDC server is owned by your company/project and the only one)
