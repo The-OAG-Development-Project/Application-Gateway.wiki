@@ -12,7 +12,10 @@
   * [Custom code extensions](https://github.com/gianlucafrei/Application-Gateway/wiki/Custom-(code)-extensions)
     + [Logging](https://github.com/gianlucafrei/Application-Gateway/wiki/Logging)
     + [Tracing / Log Correlation](https://github.com/gianlucafrei/Application-Gateway/wiki/Tracing,-Log-Correlation)
+  * [OAG API / endpoints]()
+    + [JWKS JWT signing public keys of OAG]()
   * [Integrating with OAG](https://github.com/gianlucafrei/Application-Gateway/wiki/Integrating-with-OAG)
+    + [Identity validation](https://github.com/gianlucafrei/Application-Gateway/wiki/Validating-user-identity)
   * [How To's]
     + [Deploy Nelly on Azure](https://github.com/gianlucafrei/Application-Gateway/wiki/HowTo:-Deploy-OAG-on-Azure-App-Service)
     + [OAG URLs and whitelisting required](https://github.com/gianlucafrei/Application-Gateway/wiki/Whitelisting-of-URL's-(What-URLs-are-required-by-OAG))
