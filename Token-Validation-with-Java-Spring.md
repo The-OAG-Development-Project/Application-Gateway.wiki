@@ -78,6 +78,17 @@ public class RegisteredUserFilter implements Filter {
 }
 ```
 
+Authorities can for instance be used in the Spring Security configuration:
+
+```java
+http.authorizeRequests()
+                .antMatchers(HttpMethod.OPTIONS).permitAll()
+                .antMatchers(HttpMethod.GET, "/articles/feed").hasAuthority("REGISTERED")
+                .antMatchers(HttpMethod.POST, "/users").hasAuthority("NOT-REGISTERED")
+                .antMatchers(HttpMethod.GET, "/articles/**", "/profiles/**", "/user", "/tags").permitAll()
+                .anyRequest().authenticated();
+```
+
 If you want to consume details of the token for example in a controller method you can access the JWT claims in the following way:
 ```java
     @RequestMapping(path = "/", method = POST)
