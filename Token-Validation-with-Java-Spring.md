@@ -85,6 +85,6 @@ If you want to consume details of the token for example in a controller method y
         String id = jwt.getSubject();
         String email = jwt.getClaim("email");
         String picture = jwt.getClaim("picture");
-        String issuer = jwt.getClaim("provider");
+        String provider = jwt.getClaim("provider");
     }
 ```
