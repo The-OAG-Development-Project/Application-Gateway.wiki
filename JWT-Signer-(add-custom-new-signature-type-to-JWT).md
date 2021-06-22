@@ -2,6 +2,7 @@
 To provide a new JWT signer, you will have to create the following components:
 - A custom JwtSignerFactory
 - A custom JwtSigner
+
 If you want to profit from automatic key rotation and your signing key being published/avvailable in the JWKS endpoint you need also to implement:
 - A custom JwkStore
 - A custom KeyGenerator
@@ -65,3 +66,41 @@ public class MyJwtSigner extends JwtSigner {
 }
 ```
 
+# JwkStore
+The JwkStore provides the storage for the keys available with the JWKS Endpoint and is automatically updated by the key rotation.
+If you need to distribute keys between multiple instances of OAG, you could consider implementing this in a dedicated JwkStore too.
+You will have to implement JwkStore interface and give your component a unique name. See `LocalRsaJwkStore`for an example.
+```Java
+@Component("myJwkStore")
+public class MyJwkStore implements JwkStore {
+...
+}
+```
+You configure the JwkStore in the KeyManagementProfile:
+```yaml
+keyManagementProfile:
+  ...
+  jwkStoreProfile:
+    type: myJwkStore
+    implSpecificSettings:
+      exampleParameter: "if you need parameters"
+```
+
+# KeyGenerator
+The key generator creates new keys and is invoked by the automatic key rotation. It is responsible to generate the "right" key for the Jwt signing algorithm you want to provide. You should give the component a unique name. See `RsaKeyGenerator`for an example.
+```Java
+Component("myKeyGenerator")
+public class RsaKeyGenerator implements KeyGenerator {
+...
+}
+```
+You configure the JwkStore in the KeyManagementProfile:
+```yaml
+keyManagementProfile:
+  ...
+  keyGeneratorProfile:
+    type: myKeyGenerator
+    keySize: 4096
+    implSpecificSettings:
+      exampleParameter: "if you need extra parameters"
+```
