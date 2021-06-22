@@ -36,6 +36,21 @@ keyManagementProfile:
 - `keySize`: The number of bits for generated keys.
 - `implSpecificSettings`:  key generator impl specific settings. `rsaKeyGenerator` requires no additional settings.
 
+## key rotation implementations
+### `defaultKeyRotation`
+Implements a key rotation scheme that uses the configured keyGenerator to generate new keys and make them available in the configured jwkStore.
+Makes sure that on startup a new signing key is generated.
+Updates also the currentSigningKeyHolder with the new key. Heeds the standard configuration settings and does not require any `implSpecificSettings`.
+
+## jwkStore implementations
+### `localRsaJwkStore`
+Stores signing keys as long as they are valid (plus a grace time of 10 minutes) in memory and local only.
+Does not require any `implSpecificSettings`.
+
+## key generator implementations
+## `rsaKeyGenerator`
+Generates RSA keys.
+Does not require any `implSpecificSettings`.
 
 # Jwt signer
 The key signer used for a JWT passed to downstream system is configured in the security profile assigned to a route and only available for 'jwt-mapping'.
