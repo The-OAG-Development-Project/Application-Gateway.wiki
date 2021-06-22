@@ -17,7 +17,7 @@ securityProfiles:
         audience: "<<route-url>>"
         issuer: "<<hostUri>>"
         tokenLifetimeSeconds: 30
-        signatureImplementation: "stub"
+        signatureImplementation: "rsa"
         signatureSettings: {}
         mappings:
           provider:       <session.provider>
@@ -33,7 +33,7 @@ securityProfiles:
 - `audience` Value of the audience claim of the jwt. Can be any string or "<<route-url>>" which will use the url of the route as audience value.
 - `issuer`: Issuer value for all strings. The special value `<<hostUri>>` will use the URI of OAG as defined in the main configuration.
 - `tokenLifetimeSeconds` Defines how long the jwt tokens are valid. The token are cached and used for multiple request to the backend.
-- `signatureImplementation` Defines which implementation for the jwt signature provider is used. Currently the supported values are: `stub`.
+- `signatureImplementation` Defines which implementation for the jwt signature provider is used. Currently the supported values are: `rsa`, 'hmac' see [Key Management section Jwt signer](https://github.com/gianlucafrei/Application-Gateway/wiki/Key-management-and-JWT-signer).
 - `signatureSettings` Settings for the jwt signature provider.
 - `mappings` List of additional claims. Key is the name of the claim in the jwt token. See [Mapping Syntax](https://github.com/gianlucafrei/Application-Gateway/wiki/Configuration:-User-Mapping#mapping-syntax)
 
