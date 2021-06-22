@@ -19,7 +19,7 @@ This Wiki contains the documentation of the OWASP Application Gateway (OAG). If 
   * [Custom code extensions](https://github.com/gianlucafrei/Application-Gateway/wiki/Custom-(code)-extensions)
     + [Logging](https://github.com/gianlucafrei/Application-Gateway/wiki/Logging)
     + [Tracing / Log Correlation](https://github.com/gianlucafrei/Application-Gateway/wiki/Tracing,-Log-Correlation)
-    + [JwtSigner](https://github.com/gianlucafrei/Application-Gateway/wiki/JWT-Signer-(add-custom-new-signature-type-to-JWT))
+    + [JwtSigner, JwkStore, KeyGenerator](https://github.com/gianlucafrei/Application-Gateway/wiki/JWT-Signer-(add-custom-new-signature-type-to-JWT))
   * [OAG API / endpoints](https://github.com/gianlucafrei/Application-Gateway/wiki/OAG-API---endpoints)
     + [JWKS JWT signing public keys of OAG](https://github.com/gianlucafrei/Application-Gateway/wiki/JWKS-JWT-signing-public-keys-of-OAG)
     + [JWT validation with Spring Security](https://github.com/gianlucafrei/Application-Gateway/wiki/Token-Validation-with-Java-Spring)
