@@ -9,6 +9,7 @@
     + [Session Behaviour](https://github.com/gianlucafrei/nellygateway/wiki/Configuration:-Session-Behaviour)
     + [Tracing / Log Correlation](https://github.com/gianlucafrei/Application-Gateway/wiki/Tracing,-Log-Correlation,-Correlation-Logging)
     + [User Mapping](https://github.com/gianlucafrei/Application-Gateway/wiki/Configuration:-User-Mapping)
+    + [Key Management and Jwt-Signing algorithm](https://github.com/gianlucafrei/Application-Gateway/wiki/Key-management-and-JWT-signer)
   * [Custom code extensions](https://github.com/gianlucafrei/Application-Gateway/wiki/Custom-(code)-extensions)
     + [Logging](https://github.com/gianlucafrei/Application-Gateway/wiki/Logging)
     + [Tracing / Log Correlation](https://github.com/gianlucafrei/Application-Gateway/wiki/Tracing,-Log-Correlation)
