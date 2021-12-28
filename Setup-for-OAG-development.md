@@ -1,7 +1,10 @@
 # Preparation
 * Install IntelliJ
 * git clone:
- + create a new folder for OAG: mkdir oag
+ + create a new folder for OAG: 
+````bash
+mkdir oag
+````
  + jump into the folder: cd oag
  + clone the repository: git clone https://github.com/gianlucafrei/Application-Gateway.git
 
