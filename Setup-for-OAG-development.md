@@ -5,8 +5,14 @@
   ````bash
   mkdir oag
   ````
- + jump into the folder: cd oag
- + clone the repository: git clone https://github.com/gianlucafrei/Application-Gateway.git
+ + jump into the folder:
+  ````bash
+  cd oag
+  ````
+ + clone the repository:
+  ````bash
+  git clone https://github.com/gianlucafrei/Application-Gateway.git
+  ````
 
 # Import project
 * Start IntelliJ.
