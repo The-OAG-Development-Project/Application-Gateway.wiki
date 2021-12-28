@@ -30,6 +30,7 @@
   + Open class OWASPApplicationGatewayApplication
   + Click the green triangle (Line 7) to run OWASPApplicationGatewayApplication.main().
     - note that you need 3 client secrets (i.e. registered OAG as an application in Google, GitHub and oAuth0) to be fully functional with the default sample configuration.
+    - For GitHub, this means you will have to register an [oAuth App in GitHub](https://github.com/settings/applications/new). Not that the app needs to reflect your local OAG that runs in IntelliJ.
     - If you do not have these 3 client secrets you will see the following in the logs:
 ````bash
 WARN  - Environment variable 'GOOGLE_CLIENT_SECRET' does not exist
