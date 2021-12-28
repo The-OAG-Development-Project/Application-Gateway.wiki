@@ -31,7 +31,7 @@
   + Click the green triangle (Line 7) to run OWASPApplicationGatewayApplication.main().
     - note that you need 3 client secrets (i.e. registered OAG as an application in Google, GitHub and oAuth0) to be fully functional with the default sample configuration.
     - If you do not have these 3 client secrets you will see the following in the logs:
-````
+````bash
 WARN  - Environment variable 'GOOGLE_CLIENT_SECRET' does not exist
 WARN  - Environment variable 'GITHUB_CLIENT_SECRET' does not exist
 WARN  - Environment variable 'AUTH0_CLIENT_SECRET' does not exist
