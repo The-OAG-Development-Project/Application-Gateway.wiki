@@ -36,15 +36,16 @@ WARN  - Environment variable 'GOOGLE_CLIENT_SECRET' does not exist
 WARN  - Environment variable 'GITHUB_CLIENT_SECRET' does not exist
 WARN  - Environment variable 'AUTH0_CLIENT_SECRET' does not exist
 ````
+
     - these 3 clientID's can be set as environment variables in the operating system or directly in IntelliJ as follows:
       * Menu: Run -> Edit Configuration
       * + (Add new Configuration) -> Application (or edit the existing entry)
       * select "org.owasp.oag.OWASPApplicationGatewayApplication" as Main Class
       * in the text field for "environment variables:" add the 3 Secrets: "GOOGLE_CLIENT_SECRET=xxxxx;GITHUB_CLIENT_SECRET=xxxxxx;AUTH0_CLIENT_SECRET=xxxxxx"
 * Point your browser to: http://localhost:8080/echo/ -> Note "X-Oag-Status: anonymous" in the returned page
-* Click on "Login with Github"
-* Enter your GitHub credentials
-* If all works fine you will end up on localhost:8080 which displays "httpbin.org"
+  + Click on "Login with Github"
+  + Enter your GitHub credentials
+  + If all works fine you will end up on localhost:8080 which displays "httpbin.org"
 * Point your browser again to: http://localhost:8080/echo/ -> Note "X-Oag-Status: authenticated" in the returned page
 
 Now you are ready to develop new features in OAG.
