@@ -1,6 +1,6 @@
 Security profiles allow you to define different security behavior for different routes. OAG already comes with a predefined set of security profiles that cover most use-cases. However, you can always add your own profile in the config file or overwrite a default security profile.
 
-Example:
+Example :
 
 ```yaml
 securityProfiles:
