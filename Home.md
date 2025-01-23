@@ -1,10 +1,6 @@
 This Wiki contains the documentation of the OWASP Application Gateway (OAG). If you think that we missed something please add an issue on GitHub.
 
-##### Table of Contents
-
-##### Table of Contents
-
-##### Table of Contents
+# Table of Contents
 
 - [Wiki Home](https://github.com/gianlucafrei/nellygateway/wiki)
   * [Terms to understand](https://github.com/gianlucafrei/Application-Gateway/wiki/Terms-you-need-to-understand)
@@ -27,9 +23,10 @@ This Wiki contains the documentation of the OWASP Application Gateway (OAG). If 
   * [Integrating with OAG](https://github.com/gianlucafrei/Application-Gateway/wiki/Integrating-with-OAG)
     + [Identity validation](https://github.com/gianlucafrei/Application-Gateway/wiki/Validating-user-identity)
   * [How To's]
+    + [Change the TLS certificate used by OAG](https://github.com/The-OAG-Development-Project/Application-Gateway/wiki/TLS-configuration-in-OAG)
     + [Deploy OAG on Azure](https://github.com/gianlucafrei/Application-Gateway/wiki/HowTo:-Deploy-OAG-on-Azure-App-Service)
     + [OAG URLs and whitelisting required](https://github.com/gianlucafrei/Application-Gateway/wiki/Whitelisting-of-URL's-(What-URLs-are-required-by-OAG))
     + [Setup OAG for Development](https://github.com/gianlucafrei/Application-Gateway/wiki/Setup-for-OAG-development)
     + [Create new release](https://github.com/gianlucafrei/Application-Gateway/wiki/Create-a-new-Release)
 
-There is also a Swagger documentation of all OAG endpoint available online: [https://app.swaggerhub.com/apis-docs/gianlucafrei/OAG/0.4#/](https://app.swaggerhub.com/apis-docs/gianlucafrei/OAG/0.4#/)
+There is also a Swagger documentation of all OAG endpoints available online: [https://app.swaggerhub.com/apis-docs/gianlucafrei/OAG/0.4#/](https://app.swaggerhub.com/apis-docs/gianlucafrei/OAG/0.4#/)
