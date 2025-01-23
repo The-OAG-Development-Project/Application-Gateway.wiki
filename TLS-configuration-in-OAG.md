@@ -25,7 +25,7 @@ JAVA_OPTS="--spring.config.location=path/to/your/application.yaml"
 ```
 (Make sure your application.yaml is properly protected in the file-system).
 The easiest way to get the original application.yaml to customize is by downloading it directly from the git repository:
-https://[raw.githubusercontent.com/The-OAG-Development-Project/Application-Gateway/refs/heads/main/oag/src/main/resources/application.yaml](https://raw.githubusercontent.com/The-OAG-Development-Project/Application-Gateway/refs/heads/main/oag/src/main/resources/application.yaml)
+[https://raw.githubusercontent.com/The-OAG-Development-Project/Application-Gateway/refs/heads/main/oag/src/main/resources/application.yaml](https://raw.githubusercontent.com/The-OAG-Development-Project/Application-Gateway/refs/heads/main/oag/src/main/resources/application.yaml)
 
 ## Override the settings with environment variables
 Similar as above you can use JAVA_OPTS to override the settings you need to change. For example:
