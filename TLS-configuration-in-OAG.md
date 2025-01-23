@@ -14,7 +14,7 @@ server:
     key-alias: tls
     enabled-protocols: TLSv1.3
 ```
-you can now change this settings by all means SpringBoot supports, including:y
+you can now change this settings by all means SpringBoot supports, including:
 1. Providing your own application.yaml OR
 2. Override the settings with environment variables
 
