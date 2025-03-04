@@ -57,6 +57,8 @@ In the example below the `Server` header is of type `<<remove>>` and therefore r
       ... # You can add as many different headers as you want
 ```
 
+For details regarding what headers you might want to remove or add, see for example [OWASP Cheatsheet](https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html).
+
 ### `userMapping`
 
 Defines the way how OAG tells the backend who the user is. See also: [User Mapping](https://github.com/gianlucafrei/Application-Gateway/wiki/Configuration:-User-Mapping)
