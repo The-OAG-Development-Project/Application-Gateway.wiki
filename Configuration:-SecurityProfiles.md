@@ -29,10 +29,12 @@ Each security profile needs a unique name (webapplication in the example above).
 ### `allowedMethods`
 
 Defines the allowed HTTP method. Requests with HTTP methods that are not whitelisted will be blocked with a `405 Method Not Allowed` response.
+HTTP Methods are documented for example at [Mozilla Developer Network](https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods).
+From a security point of view you should only enable the Methods required for your application to work.
 
 ### `csrfProtection`
 
-Defines the type of CSRF Protection. Please check [here](#CSRF Protections) for more details.
+Defines the type of CSRF Protection. Please check [here](#csrf-protections) further down in this document for more details.
 
 ### `csrfSafeMethods`
 
@@ -67,13 +69,13 @@ A security profile consists of the following configuration values:
    csrfProtection: doubleSubmitCookie # type of csrf protection
    responseHeaders: #Here you can add a set of response header
       Server: <<remove>> # Use <<remove>> to remove a header from the backend response
-      X-Content-Type-Options: nosniff # OWAG adds the X-Content-Type-Options with the nosniff value to each response. Existing header will be overwritten.
+      X-Content-Type-Options: nosniff # OAG adds the X-Content-Type-Options with the nosniff value to each response. Existing header will be overwritten.
       ... # You can add as many different headers as you want
 ```
 
 ### CSRF Protections
 
-OWAG implements the following strategies for csrf protection.
+OAG implements the following strategies for csrf protection.
 
 #### `double-submit-cookie`
 
