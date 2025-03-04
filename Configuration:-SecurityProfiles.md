@@ -1,4 +1,4 @@
-Security profiles allow you to define different security behavior for different routes. OAG already comes with a predefined set of security profiles that cover most use-cases. However, you can always add your own profile in the config file or overwrite a default security profile.
+Security profiles allow you to define different security behavior for different routes. OAG already comes with a [predefined set of security profiles](#predefined-profiles) that cover most use-cases. However, you can always add your own profile in the config file or overwrite a default security profile.
 
 Example :
 
@@ -24,7 +24,7 @@ securityProfiles:
 
 ### name -> webapplication
 
-Each security profile needs a unique name (webapplication in the example above). For predefined names see below.
+Each security profile needs a unique name (webapplication in the example above). For predefined names [see below](#predefined-profiles).
 
 ### `allowedMethods`
 
@@ -41,17 +41,27 @@ Defines the type of CSRF Protection. Please check [here](#csrf-protections) furt
 Defines the list of HTTP methods that are excluded from the CSRF protection.
 
 ### `responseHeaders`
-
-Defines actions for response headers. Currently, the following types are supported:
+By default OAG returns all headers set by the downstream-service response to the client.
+You can manipulate this with actions defined in this section.
+The existing actions for response headers are currently, the following types:
 
 * `<<remove>>` Removes the header from the response.
 * `value` sets or overwrites the header in the response.
+
+In the example below the `Server` header is of type `<<remove>>` and therefore removed if set in the response from the downstream-service (clients will never see a `Server` header). The `X-Content-Type-Options` header is of type `value` and therefore overwrites an existing header of the same name or adds it if no such header exists in the response of the downstream service (clients will always see `X-Content-Type-Options: nosniff` regardless of what the downstream service sets.
+  
+```yaml
+   responseHeaders: #Here you can add a set of response header
+      Server: <<remove>> # Use <<remove>> to remove a header from the backend response
+      X-Content-Type-Options: nosniff # OAG adds the X-Content-Type-Options with the nosniff value to each response. Existing header will be overwritten.
+      ... # You can add as many different headers as you want
+```
 
 ### `userMapping`
 
 Defines the way how OAG tells the backend who the user is. See also: [User Mapping](https://github.com/gianlucafrei/Application-Gateway/wiki/Configuration:-User-Mapping)
 
-## Predefined Profiles:
+## Predefined Profiles
 
 * `static`: This is for static content. It adds default security headers and only allowed the GET, HEAD, and OPTIONS method. If you have a single page application this is profile is suitable to host static application files.
 * `webapplication`: This profile is suitable for most webapplications. It allows all default normal http methods and adds csrf protection via samesite cookie.
@@ -60,24 +70,11 @@ Defines the way how OAG tells the backend who the user is. See also: [User Mappi
 
 You can see the detailed configuration of all predefined profiles in the default configuration file: https://github.com/gianlucafrei/nellygateway/blob/main/nellygateway/src/main/resources/default-config.yaml
 
-## Details
-
-A security profile consists of the following configuration values:
-
-```yaml
-   allowedMethods: [ "GET", "PUT", "POST"] # List if allowed http methods
-   csrfProtection: doubleSubmitCookie # type of csrf protection
-   responseHeaders: #Here you can add a set of response header
-      Server: <<remove>> # Use <<remove>> to remove a header from the backend response
-      X-Content-Type-Options: nosniff # OAG adds the X-Content-Type-Options with the nosniff value to each response. Existing header will be overwritten.
-      ... # You can add as many different headers as you want
-```
-
-### CSRF Protections
+## CSRF Protections
 
 OAG implements the following strategies for csrf protection.
 
-#### `double-submit-cookie`
+### `double-submit-cookie`
 
 With this mode OAG requires the `csrf` cookie in the `X-CSRF-TOKEN` header. This method of csrf protection in only applicable for XHR requests and recommened when you have a singe page application. If you use form posts you can also add the token as a hidden field with name `CSRFToken` to the form.
 
@@ -112,12 +109,25 @@ This method of csrf protection is the strongest because OAG cryptographically bi
 ```
 ***
 
-#### `samesite-strict-cookie`
+### `samesite-strict-cookie`
 
 With this mode, OAG uses a same-site strict cookie to protect your users from csrf attacks.
 
-Most browsers except ie do implement the same-site strict cookie. See https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie/SameSite.
+Most browsers except IE do implement the same-site strict cookie. See https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie/SameSite.
 ***
 
-#### `none`
+### `none`
 OAG does not protect you against any csrf attack. Use this if your route does not need any csrf protection (for example only static content) or if you implemented csrf protection in your backend
+
+## Example configuration
+
+A security profile consists of the following configuration values:
+
+```yaml
+   allowedMethods: [ "GET", "PUT", "POST"] # List if allowed http methods
+   csrfProtection: doubleSubmitCookie # type of csrf protection
+   responseHeaders: #Here you can add a set of response header
+      Server: <<remove>> # Use <<remove>> to remove a header from the backend response
+      X-Content-Type-Options: nosniff # OAG adds the X-Content-Type-Options with the nosniff value to each response. Existing header will be overwritten.
+      ... # You can add as many different headers as you want
+```
