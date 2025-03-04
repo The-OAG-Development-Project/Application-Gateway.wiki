@@ -22,6 +22,10 @@ securityProfiles:
 
 ## Configuration
 
+### name -> webapplication
+
+Each security profile needs a unique name (webapplication in the example above). For predefined names see below.
+
 ### `allowedMethods`
 
 Defines the allowed HTTP method. Requests with HTTP methods that are not whitelisted will be blocked with a `405 Method Not Allowed` response.
