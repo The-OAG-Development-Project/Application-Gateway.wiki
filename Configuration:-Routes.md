@@ -11,8 +11,8 @@ routes:
 ```
 
 ## Configuration
-
-You can specify multiple routes under the `routes` property. You must specify a unique name for each route. It is recommended to use something meaningful like frontend, backend, or the name of the service. 
+### name -> route1
+You can specify multiple routes under the `routes` property. You must specify a unique name for each route (in the example above this is route1). It is recommended to use something meaningful like frontend, backend, or the name of the service. 
 
 ### `type`
 
